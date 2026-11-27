@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 - 2026-11-27
+
+- `delegate` is read-only by default and says so with `readOnlyHint`; `PI_SUBAGENT_ALLOW_WRITES=1`
+  lets it run agents that edit files or run commands.
+- Screenshots in the README.
+
 ## 0.1.0 - 2026-11-27
 
 - Side panel that follows sub-agents live: steps, results and text, tabs, full screen on narrow

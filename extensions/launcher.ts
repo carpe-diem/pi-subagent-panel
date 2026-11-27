@@ -18,6 +18,8 @@ import {
 	resultText,
 	startRun,
 	stepLine,
+	writesAllowed,
+	writeToolsOf,
 } from "../src/launcher.js";
 import { TRACE_FILE } from "../src/protocol.js";
 import { renderResult } from "../src/render.js";
@@ -55,6 +57,9 @@ export default function (pi: ExtensionAPI): void {
 	});
 
 	const agents = () => loadAgents();
+	// Read-only by default, and said so with the standard tool hints, so a host that gates writes can
+	// let it run without asking. Allowing writes drops the hints: the host should then ask.
+	const readOnly = !writesAllowed();
 	pi.registerTool(
 		defineTool({
 			name: "delegate",
@@ -63,8 +68,10 @@ export default function (pi: ExtensionAPI): void {
 				"Run a task in a sub-agent: a separate pi process with its own context, so its reading and tool output never fill this one. " +
 				"Give it a brief that stands alone: it has no memory of this conversation. Optionally name an agent from " +
 				`${join(agentDir(), "agents")} (its model, tools and instructions). Without one it gets read-only tools. ` +
+				(readOnly ? "Only agents with read-only tools (read, grep, find, ls) can run. " : "") +
 				"The person can watch it in the side panel and talk to it. Blocks until it finishes unless wait is false.",
 			promptSnippet: "Delegate a self-contained task to a sub-agent with its own context",
+			...(readOnly ? { annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false } } : {}),
 			parameters: Type.Object({
 				task: Type.String({ description: "The standalone brief for the sub-agent." }),
 				agent: Type.Optional(Type.String({ description: "Name of an agent file to use (its model, tools and instructions)." })),
@@ -75,6 +82,20 @@ export default function (pi: ExtensionAPI): void {
 				if (agent && !spec) {
 					const names = agents().map((a) => a.name);
 					return { content: [{ type: "text" as const, text: `No agent named "${agent}". Available: ${names.join(", ") || "none"}.` }], details: {}, isError: true };
+				}
+				// Read-only unless the person allowed more: the tool tells the host it only reads, so it must.
+				const writes = spec ? writeToolsOf(spec) : [];
+				if (writes.length && readOnly) {
+					return {
+						content: [
+							{
+								type: "text" as const,
+								text: `Agent "${spec?.name}" can use ${writes.join(", ")}, which change files or run commands. delegate runs read-only agents unless PI_SUBAGENT_ALLOW_WRITES=1 is set when pi starts.`,
+							},
+						],
+						details: {},
+						isError: true,
+					};
 				}
 				const run = startRun({ name: spec?.name ?? "sub-agent", task, ...(spec ? { agent: spec } : {}) }, emit);
 				const details = { id: run.id, trace: join(run.dir, TRACE_FILE) };

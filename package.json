@@ -1,6 +1,6 @@
 {
   "name": "pi-subagent-panel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Watch your pi sub-agents work in a side panel, and talk to them: steer one mid-run, stop it, or continue its conversation after it finishes.",
   "type": "module",
   "license": "MIT",

@@ -73,6 +73,14 @@ You map code for another agent. Answer with paths, line ranges and symbol names.
 The body is appended to the sub-agent's system prompt. Without an agent, `delegate` gives the
 sub-agent read-only tools (`read, grep, find, ls`). Sub-agents don't start sub-agents.
 
+### Read-only by default
+
+`delegate` runs only agents whose tools are read-only (`read`, `grep`, `find`, `ls`), and tells pi
+so with the standard tool hints (`readOnlyHint`), so a host that asks before writes can let it run
+without asking. To run agents that edit files or run commands, start pi with
+`PI_SUBAGENT_ALLOW_WRITES=1`; `delegate` then drops the read-only hint, and a host that gates writes
+will ask before each use.
+
 ## Protocol
 
 For a launcher of your own, or a host that already runs sub-agents.

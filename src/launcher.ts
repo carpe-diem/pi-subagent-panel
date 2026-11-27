@@ -35,7 +35,20 @@ import {
 
 /** Set in every sub-agent this launcher starts. */
 export const CHILD_ENV = "PI_SUBAGENT_CHILD";
-const DEFAULT_TOOLS = ["read", "grep", "find", "ls"];
+/** Set to 1 to let `delegate` run agents that can change files or run commands. */
+export const ALLOW_WRITES_ENV = "PI_SUBAGENT_ALLOW_WRITES";
+export const READ_ONLY_TOOLS: ReadonlySet<string> = new Set(["read", "grep", "find", "ls"]);
+const DEFAULT_TOOLS = [...READ_ONLY_TOOLS];
+
+/** Whether `delegate` may run agents with tools beyond the read-only ones. */
+export function writesAllowed(): boolean {
+	return process.env[ALLOW_WRITES_ENV] === "1";
+}
+
+/** The tools of an agent that go beyond reading. */
+export function writeToolsOf(agent: Pick<AgentSpec, "tools">): string[] {
+	return agent.tools.filter((t) => !READ_ONLY_TOOLS.has(t));
+}
 const DEFAULT_TIMEOUT_S = 900;
 
 export interface AgentSpec {
