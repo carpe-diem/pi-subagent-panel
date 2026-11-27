@@ -2,6 +2,8 @@
 
 Watch your [pi](https://pi.dev) sub-agents work in a side panel, and talk to them.
 
+![A sub-agent working, followed live in the side panel](media/01-live.png)
+
 - **See every step live**: each call a sub-agent makes, what came back, the text it writes.
 - **Steer it mid-run**: type in the panel and your message reaches the sub-agent as soon as its
   current calls finish.
@@ -40,6 +42,15 @@ opens on the right while the sub-agent works; you keep typing in your session.
 | `←` / `→` | panel | Switch tabs |
 | `↑` / `↓` | panel | Scroll |
 | `ctrl+shift+t` or `ctrl+q` | panel | Back to the session |
+
+Hand the keyboard to the panel and write to the sub-agent while it works:
+
+![Writing to the sub-agent from the panel](media/02-talk.png)
+
+It gets your message as soon as its current calls finish, and the answer comes back to your
+session, with a note that you steered it:
+
+![The sub-agent took the message: it summarised the files and flagged the bugs it was asked about](media/03-result.png)
 
 `/agents` opens the panel; `/agents hide` hides it. Below 110 columns the panel opens full screen
 when you ask for it.
