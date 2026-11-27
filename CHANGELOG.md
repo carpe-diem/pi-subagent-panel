@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 - 2026-11-27
+
+- A run announced twice is followed once.
+- `exports` for `pi-subagent-panel/protocol`, `/child` and `/panel`, for launchers that start the
+  sub-agent half from their own code.
+
 ## 0.1.1 - 2026-11-27
 
 - `delegate` is read-only by default and says so with `readOnlyHint`; `PI_SUBAGENT_ALLOW_WRITES=1`

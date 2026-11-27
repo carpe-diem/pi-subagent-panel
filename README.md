@@ -108,6 +108,17 @@ To support continuing, answer `subagent:continue` for your own runs by starting 
 the old one's session, and emit `subagent:started` with `continues` set to the old id. If nothing
 does within 10 seconds, the panel tells the person the run can't be continued.
 
+`subagent:started` is idempotent: a run announced twice is followed once.
+
+A launcher that can't pass the environment variables (it doesn't control the sub-agent's
+environment) can start the sub-agent half itself, from code running inside the sub-agent:
+
+```ts
+import { followInbox, reportTrace } from "pi-subagent-panel/child";
+reportTrace(pi, "/path/to/run/trace.jsonl");
+followInbox(pi, "/path/to/run/inbox.jsonl", "/path/to/run/trace.jsonl");
+```
+
 **With a host that has its own launcher**, load only the sub-agent half and the panel:
 
 ```json

@@ -135,6 +135,8 @@ function newRun(d: RunStarted): PanelRun {
 export function onStarted(d: RunStarted): void {
 	const st = state();
 	if (!d || typeof d.id !== "string" || typeof d.trace !== "string" || typeof d.inbox !== "string") return;
+	// The same run announced twice (two launchers, or a bridge and a host that both emit): follow it once.
+	if (st.threads.some((t) => t.runs.some((r) => r.id === d.id))) return;
 	const run = newRun({ ...d, name: sanitize(String(d.name ?? "agent")), task: sanitize(String(d.task ?? "")) });
 	const thread = d.continues ? st.threads.find((t) => t.runs.some((r) => r.id === d.continues)) : undefined;
 	if (thread) {
