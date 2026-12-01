@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 - 2026-12-01
+
+- Published on npm as `@albertopaparelli/pi-subagent-panel`: `pi install npm:@albertopaparelli/pi-subagent-panel`.
+
 ## 0.1.2 - 2026-11-27
 
 - A run announced twice is followed once.

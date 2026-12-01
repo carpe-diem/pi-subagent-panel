@@ -24,10 +24,11 @@ speaks the [protocol](#protocol).
 ## Install
 
 ```bash
-pi install git:github.com/carpe-diem/pi-subagent-panel
+pi install npm:@albertopaparelli/pi-subagent-panel
 ```
 
-Or try it for one session: `pi -e git:github.com/carpe-diem/pi-subagent-panel`.
+Or from git: `pi install git:github.com/carpe-diem/pi-subagent-panel`. To try it for one session:
+`pi -e npm:@albertopaparelli/pi-subagent-panel`.
 
 ## Use
 
@@ -114,7 +115,7 @@ A launcher that can't pass the environment variables (it doesn't control the sub
 environment) can start the sub-agent half itself, from code running inside the sub-agent:
 
 ```ts
-import { followInbox, reportTrace } from "pi-subagent-panel/child";
+import { followInbox, reportTrace } from "@albertopaparelli/pi-subagent-panel/child";
 reportTrace(pi, "/path/to/run/trace.jsonl");
 followInbox(pi, "/path/to/run/inbox.jsonl", "/path/to/run/trace.jsonl");
 ```
@@ -125,7 +126,7 @@ followInbox(pi, "/path/to/run/inbox.jsonl", "/path/to/run/trace.jsonl");
 {
   "packages": [
     {
-      "source": "git:github.com/carpe-diem/pi-subagent-panel",
+      "source": "npm:@albertopaparelli/pi-subagent-panel",
       "extensions": ["extensions/child.ts", "extensions/panel.ts"]
     }
   ]

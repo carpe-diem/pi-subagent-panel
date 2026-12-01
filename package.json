@@ -1,6 +1,6 @@
 {
-  "name": "pi-subagent-panel",
-  "version": "0.1.2",
+  "name": "@albertopaparelli/pi-subagent-panel",
+  "version": "0.1.3",
   "description": "Watch your pi sub-agents work in a side panel, and talk to them: steer one mid-run, stop it, or continue its conversation after it finishes.",
   "type": "module",
   "license": "MIT",
@@ -51,5 +51,8 @@
     "./child": "./src/child.ts",
     "./panel": "./src/panel.ts",
     "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
